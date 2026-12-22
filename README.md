@@ -1,39 +1,53 @@
 # Student Focus & Productivity Tracker
-Flask, SQLAlchemy, SQLite/PostgreSQL and Chart.js. Tasks, study sessions, Pomodoro timer and analytics.
 
-## Run locally (Windows PowerShell)
-    python -m venv venv
-    venv\Scripts\activate
-    pip install -r requirements.txt
-    copy .env.example .env
-    python -c "import secrets; print(secrets.token_hex(32))"   # paste into .env as SECRET_KEY
-    python -m pytest
-    python app.py
-Open http://127.0.0.1:5000. macOS/Linux: `source venv/bin/activate` and `cp`.
+A web-based productivity application designed to help students manage their daily tasks, track study sessions, maintain focus and analyze their productivity.
 
-## Push to GitHub
-On github.com click **+ > New repository**, name it, and leave it empty. Then:
+## Live Demo
+https://student-focus-productivity-tracker.onrender.com
 
-    git init
-    git add .
-    git commit -m "Student focus tracker"
-    git branch -M main
-    git remote add origin https://github.com/YOUR_NAME/student-focus-productivity-tracker.git
-    git push -u origin main
+## GitHub Repository
+https://github.com/24eg512b02-collab/student-focus-productivity-tracker
 
-## Database (Neon)
-Sign up at neon.com, create a project, click **Connect** and copy the connection string.
+## Technologies Used
+- Python
+- Flask
+- SQLAlchemy
+- Neon PostgreSQL
+- HTML and CSS
+- JavaScript
+- Chart.js
+- Render
 
-## Deploy (Render)
-**New > Web Service**, connect the repository, then set:
-- Language: Python 3
-- Build Command: `pip install -r requirements.txt`
-- Start Command: `gunicorn "app:create_app()"`
-- Instance Type: Free
-- Environment variables: `SECRET_KEY` (new random value), `DATABASE_URL` (Neon string)
+## Main Features
+- User registration and login
+- Personal task management
+- Study session tracking
+- Pomodoro timer for focused study
+- Productivity analytics and charts
+- Database-backed data storage
 
-Click **Deploy**. Check `/health`, then register and try every page. If it fails, read the **Logs** tab.
+## Database
+The application uses PostgreSQL hosted on Neon to store user accounts, profiles, tasks and study session information.
 
-## Limitations
-- Schema changes need a migration tool (e.g. Flask-Migrate).
-- No password reset or login rate limiting.
+## Deployment
+- Source code hosted on GitHub.
+- Flask application deployed using Render.
+- PostgreSQL database hosted on Neon.
+
+## Run Locally
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+copy .env.example .env
+python app.py
+```
+
+Open http://127.0.0.1:5000.
+
+## Future Improvements
+- Password reset functionality.
+- Login rate limiting.
+- Database schema migrations using Flask-Migrate.
+- Additional productivity reports.
