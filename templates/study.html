@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block content %}
+<h1>Study</h1>
+<div class="charts">
+  <form method="post" class="card">
+    <h2>Study session</h2><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% if active %}<p>Studying <b>{{ active.subject }}</b></p><p class="clock" id="elapsed" data-seconds="{{ elapsed }}"></p><button>Stop and save</button>
+    {% else %}<input name="subject" placeholder="Subject" required maxlength="100"> <button>Start</button>{% endif %}
+  </form>
+  <div class="card">
+    <h2>Pomodoro</h2>
+    <div class="row">{% for m, label in [(25,'Focus'),(5,'Short break'),(15,'Long break')] %}<button type="button" data-minutes="{{ m }}">{{ label }}</button>{% endfor %}</div>
+    <p class="clock" id="pomo">25:00</p>
+    <div class="row"><button type="button" id="start">Start</button><button type="button" id="pause">Pause</button><button type="button" id="reset">Reset</button></div>
+    <small>The timer resets if you leave this page. Use a study session to record time.</small>
+  </div>
+</div>
+<div class="card"><h2>Weekly totals</h2>{% for label, h in s.weeks %}<p>{{ label }}: <b>{{ h }} h</b></p>{% endfor %}
+<h2>Daily totals</h2>{% for d in s.labels[-7:] %}<p>{{ d }}: {{ s.hours[-7:][loop.index0] }} h</p>{% endfor %}</div>
+<div class="card scroll"><h2>Recent sessions</h2><table><tr><th>Subject</th><th>Started</th><th>Minutes</th></tr>
+{% for x in history %}<tr><td>{{ x.subject }}</td><td>{{ local(x.started_at).strftime('%d %b, %H:%M') }}</td><td>{{ (x.duration_seconds / 60)|round(1) }}</td></tr>{% endfor %}</table></div>
+{% endblock %}

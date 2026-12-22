@@ -1,0 +1,5 @@
+<div class="grid">
+{% for label, value in [('Total study hours', s.total), ('Completed tasks', s.completed), ('Pending tasks', s.pending), ('Day streak 🔥', s.streak), ("Today's goal", s.daily ~ '%'), ('Weekly goal', s.weekly ~ '%'), ('Productivity', s.score ~ '%')] %}
+  <div class="card stat"><span>{{ label }}</span><b>{{ value }}</b></div>
+{% endfor %}
+</div>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Focus Tracker</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="{{ 'app' if current_user.is_authenticated else 'guest' }}">
+{% if current_user.is_authenticated %}
+<nav>
+  <strong>Focus Tracker</strong>
+  {% for page, label in [('dashboard','📊 Dashboard'),('tasks','✅ Tasks'),('study','⏱️ Study'),('profile','👤 Profile')] %}
+  <a href="{{ url_for('main.' ~ page) }}" class="{{ 'on' if request.endpoint == 'main.' ~ page }}">{{ label }}</a>
+  {% endfor %}
+  <form method="post" action="{{ url_for('main.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>Log out</button></form>
+</nav>
+{% endif %}
+<main>
+  {% for m in get_flashed_messages() %}<p class="flash">{{ m }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

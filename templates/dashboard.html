@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}
+<h1>Hello, {{ current_user.profile.full_name }}</h1>
+{% include "cards.html" %}
+<div class="charts">
+{% for id, title in [('weekly','Last 7 days (hours)'),('trend','14-day trend (hours)'),('subjects','Hours by subject'),('tasks','Completed vs pending')] %}
+  <div class="card"><h2>{{ title }}</h2><div class="chart"><canvas id="{{ id }}"></canvas></div></div>
+{% endfor %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>drawCharts({{ s|tojson }});</script>
+{% endblock %}

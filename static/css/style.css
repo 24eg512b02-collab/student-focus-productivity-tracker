@@ -1,0 +1,17 @@
+:root{--ink:#172033;--bg:#f2f5fa;--card:#fff;--main:#3346c9;--line:#d8deea}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+nav{position:fixed;inset:0 auto 0 0;width:220px;padding:24px 16px;background:#18214d;color:#fff;display:flex;flex-direction:column;gap:8px}
+nav a{color:#fff;text-decoration:none;padding:10px;border-radius:8px}nav a:hover,nav a.on{background:var(--main)}nav form{margin-top:auto}
+main{padding:24px;max-width:1100px}.app main{margin-left:220px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px;transition:box-shadow .2s}.card:hover{box-shadow:0 6px 18px #1720331a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.stat b{display:block;font-size:2rem;color:var(--main)}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px}.chart{position:relative;height:250px}
+input,select,button{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;max-width:100%}
+button{background:var(--main);color:#fff;border:0;cursor:pointer}button:hover{filter:brightness(1.15)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.row form{margin:0}
+.item{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}.done b{text-decoration:line-through}
+.tag{font-size:.8rem;padding:2px 8px;border-radius:99px;background:#e5e9f5}.high{background:#ffdada}.medium{background:#ffedc2}
+.auth{display:flex;flex-direction:column;gap:12px;max-width:420px}.auth label{display:flex;flex-direction:column}.guest main{margin:8vh auto;max-width:460px}
+.flash{background:#fff3cd;padding:12px;border-radius:8px}.clock{font-size:3rem;margin:8px 0;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+@media(max-width:760px){nav{position:static;width:auto;flex-direction:row;flex-wrap:wrap;padding:12px}nav form{margin:0}.app main{margin:0;padding:14px}}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% block content %}
+<h1>Tasks</h1>
+<form method="post" class="card row">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input name="title" placeholder="Task title" required maxlength="150" value="{{ task.title if task }}">
+  <input name="description" placeholder="Notes" value="{{ task.description if task }}">
+  <input type="date" name="deadline" value="{{ task.deadline if task and task.deadline }}">
+  <select name="priority">{% for p in priorities %}<option {{ 'selected' if p == (task.priority if task else 'medium') }}>{{ p }}</option>{% endfor %}</select>
+  <button>{{ 'Save changes' if task else 'Add task' }}</button>
+</form>
+<form class="row" action="{{ url_for('main.tasks') }}">
+  <select name="status"><option value="">All statuses</option>{% for v in ['pending','completed'] %}<option {{ 'selected' if v == status }}>{{ v }}</option>{% endfor %}</select>
+  <select name="priority"><option value="">All priorities</option>{% for p in priorities %}<option {{ 'selected' if p == wanted }}>{{ p }}</option>{% endfor %}</select>
+  <button>Filter</button>
+</form>
+{% for t in items %}
+<div class="card item {{ 'done' if t.completed_at }}">
+  <div><b>{{ t.title }}</b> <span class="tag {{ t.priority }}">{{ t.priority }}</span><br><small>{{ t.deadline or 'No deadline' }} {{ t.description }}</small></div>
+  <div class="row">
+    <a href="{{ url_for('main.tasks', task_id=t.id) }}">Edit</a>
+    {% for action, label in [('toggle', 'Reopen' if t.completed_at else 'Complete'), ('delete', 'Delete')] %}
+    <form method="post" action="{{ url_for('main.task_action', task_id=t.id, action=action) }}" {% if action == 'delete' %}data-confirm="Delete this task?"{% endif %}>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>{{ label }}</button></form>
+    {% endfor %}
+  </div>
+</div>
+{% else %}<p>No tasks here yet. Add one above.</p>{% endfor %}
+{% endblock %}
